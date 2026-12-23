@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from groq import APIConnectionError, AuthenticationError, RateLimitError
+from groq import APIConnectionError, AuthenticationError, NotFoundError, RateLimitError
 from langgraph.errors import GraphRecursionError
 from pydantic import ValidationError
 
@@ -77,6 +77,8 @@ def generate_project(
             message = str(error)
         elif isinstance(error, AuthenticationError):
             message = "Groq rejected the API key. Check GROQ_API_KEY."
+        elif isinstance(error, NotFoundError):
+            message = "The configured Groq model is unavailable. Check GROQ_MODEL."
         elif isinstance(error, RateLimitError):
             message = "Groq rate limit reached. Try again later."
         elif isinstance(error, APIConnectionError):

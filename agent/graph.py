@@ -19,7 +19,7 @@ def create_llm():
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
     if not os.getenv("GROQ_API_KEY", "").strip():
         raise WorkflowError("Set GROQ_API_KEY in your .env file or environment before generating.")
-    return ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0)
+    return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0)
 
 
 def build_agent(llm, files: ProjectFiles):

@@ -14,7 +14,7 @@ Copy `.env.example` to `.env` and set your Groq API key. The application loads t
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 `GROQ_MODEL` is optional and defaults to the model above. Use a Groq model available to your account that supports structured output and tool calling. Never commit your `.env` file.
@@ -87,7 +87,7 @@ uv run --extra agents --extra dev pytest backend/tests -q
 
 Local verification produced **24 passed, 1 skipped** for agent tests and **84 passed** for the existing SiteForge backend tests (108 passed in total). The skipped test requires Windows symbolic-link creation permission. The agent tests use mocked model responses for the existing calculator example, actual LangGraph execution and actual file tool calls. They check path restrictions, file operations, structured state, isolation, ZIP contents, workflow events, error handling and Gradio component configuration. No API calls are needed for these tests.
 
-The Gradio server also returned HTTP 200 locally, handled empty requirements and missing credentials, and streamed all three agent stages using the mocked calculator model. The downloaded ZIP contained both `index.html` and `style.css` from the existing example. A Groq API key was unavailable during verification, so live model generation and calculator behavior remain untested.
+The Gradio server also returned HTTP 200 locally, handled empty requirements and missing credentials, and streamed all three agent stages using the mocked calculator model. The downloaded ZIP contained both `index.html` and `style.css` from the existing example. A subsequent live Groq run using `openai/gpt-oss-120b` completed the Planner, Architect and three Coder steps, verified a self-contained `index.html` and successfully downloaded its ZIP. Calculator behavior requires runtime testing.
 
 ## Limitations
 
