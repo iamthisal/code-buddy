@@ -2,6 +2,16 @@
 
 Code Buddy is a local multi-agent AI application that turns application requirements into a downloadable source-code project. It uses Groq for language-model inference and LangGraph to coordinate a Planner, Architect and Coder. The Gradio interface displays the completed agent stages, implementation steps, file list, verification result and ZIP download.
 
+## Dashboard
+
+Enter a project brief or use the built-in calculator example to get started.
+
+![Code Buddy dashboard with the calculator brief filled in and all three agents waiting](docs/screenshots/dashboard-brief.png)
+
+After file verification passes, the dashboard shows the completed agent steps, generated files and enabled ZIP download. This example uses mocked model responses.
+
+![Completed calculator example showing all three agents finished, the generated files and the enabled ZIP button](docs/screenshots/dashboard-complete.png)
+
 ## Run locally
 
 Install Python 3.12+ and [uv](https://docs.astral.sh/uv/). From the repository root, install the agent dependencies and test tools.
