@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem in SiteForge
+about: Report a problem in Code Buddy
 title: 'bug: '
 labels: bug
 assignees: ''

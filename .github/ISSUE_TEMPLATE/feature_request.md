@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement to SiteForge
+about: Suggest an improvement to Code Buddy
 title: 'feat: '
 labels: enhancement
 assignees: ''
