@@ -206,8 +206,16 @@ def test_provider_error_does_not_expose_details(tmp_path, monkeypatch):
 
 def test_gradio_interface():
     demo = build_demo()
-    labels = {component["props"].get("label") for component in demo.config["components"]}
+    components = demo.config["components"]
+    labels = {component["props"].get("label") for component in components}
     assert {"Application requirements", "Workflow progress", "Planner output",
             "Architect implementation steps", "Coder execution status", "Generated files",
             "Download generated project (ZIP)"} <= labels
-    assert any(dependency.get("api_name") == "generate" for dependency in demo.config["dependencies"])
+    assert [item["props"]["label"] for item in components if item["type"] == "tabitem"] == [
+        "Planner", "Architect", "Coder"
+    ]
+    generate = next(item for item in demo.config["dependencies"] if item.get("api_name") == "generate")
+    assert len(generate["outputs"]) == 6
+    download = next(item for item in components if item["id"] == generate["outputs"][-1])
+    assert download["type"] == "downloadbutton"
+    assert download["props"]["interactive"] is False

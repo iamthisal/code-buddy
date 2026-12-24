@@ -1,0 +1,314 @@
+.gradio-container {
+    max-width: none !important;
+    padding: 0 !important;
+    background: #edf2f7 !important;
+}
+
+#code-buddy-dashboard {
+    --ink: #132439;
+    --muted: #53657b;
+    --line: #dbe4ee;
+    --surface: #ffffff;
+    --inset: #f5f8fc;
+    --accent: #06765f;
+    --accent-light: #e9f7f1;
+    --color-accent: var(--accent);
+    --body-text-color: var(--ink);
+    --body-text-color-subdued: var(--muted);
+    --block-label-text-color: var(--muted);
+    --block-title-text-color: var(--ink);
+    --background-fill-primary: var(--surface);
+    --background-fill-secondary: var(--inset);
+    --block-background-fill: var(--surface);
+    --block-border-color: var(--line);
+    --border-color-primary: var(--line);
+    --input-background-fill: var(--inset);
+    --input-border-color: var(--line);
+    --input-placeholder-color: var(--muted);
+    --font: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", Consolas, monospace;
+    color-scheme: light;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    gap: 22px;
+    color: var(--ink);
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 32px;
+    min-height: 106px;
+    border-radius: 18px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 92% 40%, #176855 0%, transparent 55%),
+        linear-gradient(110deg, #112136, #18344c);
+    box-shadow: 0 10px 24px #162c4420;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 54px;
+    height: 54px;
+    border: 1px solid #80f0d25c;
+    border-radius: 15px;
+    background: #90f4d51c;
+    color: #a5f2da;
+    font: 700 22px var(--font-mono);
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(27px, 3vw, 36px);
+    line-height: 1.15;
+    font-weight: 730;
+    letter-spacing: -0.045em;
+}
+
+.dashboard-header p {
+    margin: 6px 0 0;
+    color: #ccdae7;
+    font-size: 14px;
+}
+
+#code-buddy-dashboard .dashboard-grid,
+#code-buddy-dashboard .dashboard-stack {
+    gap: 20px;
+}
+
+#code-buddy-dashboard .dashboard-card {
+    padding: 20px;
+    gap: 15px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 2px 5px #15263b08;
+}
+
+#code-buddy-dashboard .card-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+#code-buddy-dashboard textarea {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    line-height: 1.55;
+}
+
+#code-buddy-dashboard textarea:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px;
+}
+
+#code-buddy-dashboard .requirements-input textarea {
+    background: var(--surface);
+}
+
+#code-buddy-dashboard :is(.requirements-input, .workflow-message, .file-list, .agent-output) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#code-buddy-dashboard .brief-actions {
+    gap: 10px;
+}
+
+#generate-project,
+#use-example,
+#project-download {
+    min-height: 44px;
+    border-radius: 10px;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+#generate-project {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+#generate-project:hover {
+    background: #055d4b;
+}
+
+#use-example {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+#use-example:hover {
+    background: var(--inset);
+}
+
+.agent-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.agent-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 12px 10px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--inset);
+}
+
+.agent-card strong,
+.agent-card div > span {
+    display: block;
+}
+
+.agent-card strong {
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.agent-card div > span {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.agent-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #95a7bb;
+}
+
+.agent-card.active {
+    border-color: #adcaed;
+    background: #ecf5ff;
+}
+
+.agent-card.active .agent-dot {
+    background: #2d6bb7;
+    box-shadow: 0 0 0 3px #d5e8ff;
+}
+
+.agent-card.complete {
+    border-color: #b9e2d3;
+    background: var(--accent-light);
+}
+
+.agent-card.complete .agent-dot {
+    background: var(--accent);
+}
+
+.agent-card.error {
+    border-color: #edc5c3;
+    background: #fff0ef;
+}
+
+.agent-card.error .agent-dot {
+    background: #b93c3c;
+}
+
+#code-buddy-dashboard .workflow-message textarea {
+    background: var(--inset);
+    color: var(--ink);
+}
+
+#code-buddy-dashboard .agent-tabs {
+    border: 0;
+}
+
+#code-buddy-dashboard .agent-tabs button[role="tab"] {
+    color: var(--muted);
+    font-weight: 650;
+}
+
+#code-buddy-dashboard .agent-tabs button[aria-selected="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+#code-buddy-dashboard .agent-tabs [role="tabpanel"] {
+    padding: 12px 0 0;
+    border: 0;
+}
+
+#code-buddy-dashboard .mono textarea,
+#code-buddy-dashboard .file-list textarea {
+    font: 12px / 1.65 var(--font-mono);
+}
+
+#project-download {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+#project-download:hover:not(:disabled) {
+    background: #055d4b;
+}
+
+#project-download:disabled {
+    border-color: var(--line);
+    background: var(--inset);
+    color: var(--muted);
+    opacity: 1;
+}
+
+@media (max-width: 860px) {
+    #code-buddy-dashboard {
+        padding: 14px 8px;
+    }
+
+    #code-buddy-dashboard .dashboard-grid {
+        flex-direction: column;
+    }
+
+    #code-buddy-dashboard .dashboard-stack {
+        display: contents;
+    }
+
+    .workflow-card { order: 1; }
+    .files-card { order: 2; }
+    .outputs-card { order: 3; }
+
+    .dashboard-header {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 540px) {
+    .agent-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .agent-card > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex: 1;
+        gap: 8px;
+    }
+
+    .agent-card div > span {
+        margin-top: 0;
+    }
+}

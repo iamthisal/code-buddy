@@ -25,7 +25,7 @@ Start Gradio.
 uv run --extra agents python main.py
 ```
 
-Open `http://127.0.0.1:7860` (or the local URL printed in the terminal), enter your requirements and click **Generate project**. Download the ZIP when verification succeeds. An empty prompt or missing API key produces a message in the workflow progress panel.
+Open `http://127.0.0.1:7860` (or the local URL printed in the terminal). Enter your requirements or select **Use example**, then click **Generate project**. Follow the agent status cards and open each agent's output tab for details. The ZIP button becomes available after verification succeeds. An empty prompt or missing API key produces a message in the workflow panel.
 
 ### Example prompt
 
