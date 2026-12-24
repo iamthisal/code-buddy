@@ -6,6 +6,5 @@
 
 ## Checklist
 
-- [ ] Backend tests pass
-- [ ] Frontend build passes
+- [ ] Code Buddy tests and lint checks pass
 - [ ] No secrets or generated data committed

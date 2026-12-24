@@ -91,11 +91,10 @@ File tools accept relative paths, resolve them against the project root and reje
 ## Tests and verification
 
 ```sh
-uv run --extra agents --extra dev pytest tests -q
-uv run --extra agents --extra dev pytest backend/tests -q
+uv run --extra agents --extra dev pytest -q
 ```
 
-Local verification produced **24 passed, 1 skipped** for agent tests and **84 passed** for the existing SiteForge backend tests (108 passed in total). The skipped test requires Windows symbolic-link creation permission. The agent tests use mocked model responses for the existing calculator example, actual LangGraph execution and actual file tool calls. They check path restrictions, file operations, structured state, isolation, ZIP contents, workflow events, error handling and Gradio component configuration. No API calls are needed for these tests.
+Local verification produced **24 passed, 1 skipped**. The skipped test requires Windows symbolic-link creation permission. The agent tests use mocked model responses for the existing calculator example, actual LangGraph execution and actual file tool calls. They check path restrictions, file operations, structured state, isolation, ZIP contents, workflow events, error handling and Gradio component configuration. No API calls are needed for these tests.
 
 The Gradio server also returned HTTP 200 locally, handled empty requirements and missing credentials, and streamed all three agent stages using the mocked calculator model. The downloaded ZIP contained both `index.html` and `style.css` from the existing example. A subsequent live Groq run using `openai/gpt-oss-120b` completed the Planner, Architect and three Coder steps, verified a self-contained `index.html` and successfully downloaded its ZIP. Calculator behavior requires runtime testing.
 
@@ -120,12 +119,8 @@ agent/
 main.py                Gradio entry point
 tests/                 Offline agent workflow tests
 generated_projects/    Request output (created at runtime)
-backend/               Existing SiteForge API, engine and tests
-frontend/              Existing SiteForge React application
-docs/                  Existing SiteForge documentation
+docs/screenshots/      Dashboard screenshots
 pyproject.toml         Dependencies and test configuration
 uv.lock                Locked dependency versions
 .env.example           Environment configuration template
 ```
-
-The existing SiteForge application is still available in `backend/` and `frontend/`. Its technical documentation lives in [docs/architecture.md](docs/architecture.md), [docs/api.md](docs/api.md) and [docs/testing.md](docs/testing.md).
