@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
@@ -15,7 +15,10 @@ describe('project editor', () => {
       json: async () => options?.method === 'POST' ? project : url.endsWith('/projects') ? [] : project,
     })))
   })
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
 
   it('creates a project and opens its preview', async () => {
     render(<App />)
